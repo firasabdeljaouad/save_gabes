@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ userEntity.fullName }}{% endblock %}
+{% block body_class %}admin-shell{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block body %}
+    <section class="admin-dashboard">
+        <div class="container py-5">
+            {% include 'shared/_back_button.html.twig' with { href: path('admin_users_index') } %}
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-1">Modifier {{ userEntity.fullName }}</h1>
+                    <p class="text-muted mb-0">{{ userEntity.email }}</p>
+                </div>
+            </div>
+            <div class="card shadow-sm p-4">
+                {% include 'admin/user/_form.html.twig' with {form: form, button_label: 'Mettre à jour'} %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+

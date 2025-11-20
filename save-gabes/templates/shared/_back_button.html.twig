@@ -1,0 +1,5 @@
+{% set back_href = href ?? app.request.headers.get('referer') ?? path('app_home') %}
+<a href="{{ back_href }}" class="btn btn-link btn-back mb-3">
+    <i class="bx bx-arrow-back"></i> Retour
+</a>
+

@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs{% endblock %}
+{% block body_class %}admin-shell{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block body %}
+    <section class="admin-dashboard">
+        <div class="container py-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1>Utilisateurs</h1>
+                    <p class="text-muted mb-0">Créer, éditer et supprimer les accès à la plateforme.</p>
+                </div>
+                <a href="{{ path('admin_users_new') }}" class="btn btn-success">
+                    <i class="bx bx-plus"></i> Ajouter
+                </a>
+            </div>
+            <form method="get" class="mb-3">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="q" value="{{ query }}" placeholder="Rechercher par nom ou email">
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary" type="submit">Recherche</button>
+                    </div>
+                </div>
+            </form>
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Nom complet</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Rôles</th>
+                                <th>Statut</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                                <tr>
+                                    <td>{{ user.fullName }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{ user.phoneNumber ?: '-' }}</td>
+                                    <td>
+                                        {% set roleLabels = {
+                                            'ROLE_ADMIN': 'Admin',
+                                            'ROLE_USER': 'Utilisateur',
+                                            'ROLE_BENEVOLE': 'Bénévole',
+                                            'ROLE_DONATEUR': 'Donateur'
+                                        } %}
+                                        {% for role in user.roles %}
+                                            <span class="badge badge-role">{{ roleLabels[role]|default(role) }}</span>
+                                        {% endfor %}
+                                    </td>
+                                    <td>
+                                        {% set statusLabels = {
+                                            'active': 'Actif',
+                                            'pending': 'En attente',
+                                            'blocked': 'Suspendu'
+                                        } %}
+                                        <span class="badge badge-status badge-status-{{ user.status }}">{{ statusLabels[user.status]|default(user.status|capitalize) }}</span>
+                                        {% if app.user and app.user.id != user.id %}
+                                            <form method="post" action="{{ path('admin_users_toggle_status', {id: user.id}) }}" class="d-inline">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('status_user_' ~ user.id) }}">
+                                                <input type="hidden" name="target_status" value="{{ user.status == 'active' ? 'blocked' : 'active' }}">
+                                                <button class="btn btn-link btn-sm p-0 ml-2">
+                                                    {{ user.status == 'active' ? 'Suspendre' : 'Activer' }}
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-right">
+                                        <a class="btn btn-sm btn-outline-primary" href="{{ path('admin_users_edit', {id: user.id}) }}">Modifier</a>
+                                        {% if app.user and app.user.id != user.id %}
+                                            <form method="post" action="{{ path('admin_users_delete', {id: user.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer définitivement ?');">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
+                                                <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                                            </form>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">Aucun utilisateur enregistré.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+

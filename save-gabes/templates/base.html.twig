@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Save Gabes{% endblock %}</title>
+        <link rel="icon" href="{{ asset('template/img/favicon.png') }}">
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:300,400,500,600,700|Poppins:300,400,500,600,700" rel="stylesheet">
+        <link rel="stylesheet" href="{{ asset('template/libraries/bootstrap/css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('template/libraries/icofont/icofont.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('template/libraries/owl.carousel/assets/owl.carousel.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('template/libraries/boxicons/css/boxicons.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('template/libraries/venobox/venobox.css') }}">
+        <link rel="stylesheet" href="{{ asset('template/libraries/aos/aos.css') }}">
+        <link rel="stylesheet" href="{{ asset('template/css/style.css') }}">
+        <link rel="stylesheet" href="{{ asset('template/css/save-gabes.css') }}">
+        {% block stylesheets %}{% endblock %}
+    </head>
+    <body class="{% block body_class %}{% endblock %}">
+        {% block header %}
+            {% include 'shared/_navbar.html.twig' %}
+        {% endblock %}
+
+        <main id="main">
+            {% include 'shared/_flash_messages.html.twig' %}
+            {% block body %}{% endblock %}
+        </main>
+
+        {% block footer %}
+            <footer id="footer" class="save-gabes-footer">
+                <div class="container">
+                    <h3>Save Gabes</h3>
+                    <p>Mobilisons citoyens, bénévoles et experts pour restaurer les oasis, protéger l’eau et éliminer les sources de pollution.</p>
+                    <div class="footer-links">
+                        <a href="mailto:contact@savegabes.org"><i class="bx bx-mail-send"></i> contact@savegabes.org</a>
+                        <a href="tel:+21600000000"><i class="bx bx-phone-call"></i> +216 00 000 000</a>
+                    </div>
+                    <div class="copyright">
+                        &copy; {{ "now"|date("Y") }} Save Gabes. Tous droits réservés.
+                    </div>
+                </div>
+            </footer>
+        {% endblock %}
+
+        <div id="preloader"></div>
+        <a href="#" class="back-to-top"><i class="bx bx-up-arrow-alt"></i></a>
+
+        <script src="{{ asset('template/libraries/jquery/jquery.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/jquery.easing/jquery.easing.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/php-email-form/validate.js') }}"></script>
+        <script src="{{ asset('template/libraries/waypoints/jquery.waypoints.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/counterup/counterup.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/owl.carousel/owl.carousel.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/isotope-layout/isotope.pkgd.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/venobox/venobox.min.js') }}"></script>
+        <script src="{{ asset('template/libraries/aos/aos.js') }}"></script>
+        <script src="{{ asset('template/js/main.js') }}"></script>
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

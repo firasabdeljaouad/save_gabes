@@ -1,0 +1,156 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Save Gabes | Mobilisation citoyenne{% endblock %}
+
+{% block body %}
+    <section id="hero" class="d-flex align-items-center save-gabes-hero">
+        <div class="container" data-aos="zoom-in" data-aos-delay="100">
+            <h1>Save Gabes</h1>
+            <p>Une plateforme unifiée pour coordonner les bénévoles, cartographier les sources de pollution et sécuriser les dons.</p>
+            <a href="#mission" class="btn-about">Découvrir la mission</a>
+            <a href="{{ path('app_register') }}" class="btn btn-light mt-3">Rejoindre Save Gabes</a>
+        </div>
+    </section>
+
+    <section id="mission" class="save-gabes-section bg-light">
+        <div class="container" data-aos="fade-up">
+            <div class="section-title">
+                <h2>Notre engagement</h2>
+                <p>Connecter les citoyens, scientifiques et autorités afin d’agir pour une oasis plus verte.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 icon-box" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="icon"><i class="bx bx-leaf"></i></div>
+                    <h4 class="title">Surveillance écologique</h4>
+                    <p class="description">Cartographie collaborative des sources de pollution industrielle, marine et agricole.</p>
+                </div>
+                <div class="col-lg-4 col-md-6 icon-box" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="icon"><i class="bx bx-group"></i></div>
+                    <h4 class="title">Coordination des bénévoles</h4>
+                    <p class="description">Suivi des disponibilités, des compétences et des zones d’intervention.</p>
+                </div>
+                <div class="col-lg-4 col-md-6 icon-box" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="icon"><i class="bx bx-donate-heart"></i></div>
+                    <h4 class="title">Transparence financière</h4>
+                    <p class="description">Tableau de bord pour suivre les dons et leur affectation sur les projets locaux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="save-gabes-section stats">
+        <div class="container" data-aos="fade-up">
+            <div class="row">
+                <div class="col-md-3 col-6 counter-box">
+                    <h3>{{ stats.volunteers }}</h3>
+                    <p>Bénévoles actifs</p>
+                </div>
+                <div class="col-md-3 col-6 counter-box">
+                    <h3>{{ stats.donations }}</h3>
+                    <p>Dons enregistrés</p>
+                </div>
+                <div class="col-md-3 col-6 counter-box">
+                    <h3>{{ stats.pollution_sources }}</h3>
+                    <p>Sources de pollution</p>
+                </div>
+                <div class="col-md-3 col-6 counter-box">
+                    <h3>{{ stats.active_users }}</h3>
+                    <p>Agents connectés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="volunteers" class="save-gabes-section bg-photo-oasis">
+        <div class="container" data-aos="fade-up">
+            <div class="section-title">
+                <h2>Bénévolat</h2>
+                <p>Organisez les actions de dépollution, de sensibilisation ou de plantation.</p>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <ul class="list-unstyled volunteer-list">
+                        <li><i class="bx bx-check-circle"></i> Disponibilités géolocalisées en temps réel.</li>
+                        <li><i class="bx bx-check-circle"></i> Fiches de compétences (sciences, logistique, communication).</li>
+                        <li><i class="bx bx-check-circle"></i> Historique des interventions pour chaque bénévole.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <img src="{{ asset('template/img/Gabes-Tunisia-protest-plant-pollution-new-scaled.jpg') }}" alt="Volunteers" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donations" class="save-gabes-section bg-light">
+        <div class="container" data-aos="fade-up">
+            <div class="section-title">
+                <h2>Dons responsables</h2>
+                <p>Suivez les montants, la nature et l’affectation des contributions financières.</p>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="donation-card">
+                        <h4>Suivi en direct</h4>
+                        <p>Visualisation des entrées et sorties par campagne.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="donation-card">
+                        <h4>Audit prêt</h4>
+                        <p>Export CSV/Excel pour les partenaires et bailleurs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="donation-card">
+                        <h4>Alertes automatiques</h4>
+                        <p>Notifications quand un projet manque de financement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pollution" class="save-gabes-section bg-photo-industrial">
+        <div class="container" data-aos="fade-up">
+            <div class="section-title">
+                <h2>Sources de pollution</h2>
+                <p>Les signalements les plus récents transmis par les citoyens et agents.</p>
+            </div>
+            <div class="row">
+                {% if recentSources is not empty %}
+                    {% for source in recentSources %}
+                        <div class="col-md-4">
+                            <div class="pollution-card">
+                                <span class="badge badge-pill badge-level badge-level-{{ source.threatLevel }}">{{ source.threatLevel|capitalize }}</span>
+                                <h4>{{ source.name }}</h4>
+                                <p class="text-muted">{{ source.location }}</p>
+                                <p>{{ source.description ?: 'Description en attente.' }}</p>
+                                <small>Signalé le {{ source.reportedAt|date('d/m/Y') }}</small>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="alert alert-info">Aucun signalement pour le moment.</div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="save-gabes-section bg-gradient text-white">
+        <div class="container" data-aos="zoom-in">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3>Rejoignez la plateforme Save Gabes</h3>
+                    <p>Demandez un accès administrateur pour créer des comptes bénévoles, suivre les dons et faire remonter des incidents.</p>
+                </div>
+                <div class="col-lg-4 text-lg-right">
+                    <a href="mailto:contact@savegabes.org" class="btn btn-light btn-lg">Contacter l’équipe</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+

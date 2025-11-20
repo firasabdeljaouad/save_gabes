@@ -1,0 +1,213 @@
+body {
+  background-color: #f7faf7;
+}
+
+.save-gabes-hero {
+  background: linear-gradient(#0a4d2de6, #0a4d2da6), url('../img/Gabes-toxic-feat.jpg') center/cover;
+  min-height: 90vh;
+  color: #fff;
+  text-align: center;
+}
+
+.save-gabes-hero .btn-about {
+  background: #8ee000;
+  color: #0b4327;
+}
+
+.save-gabes-section {
+  padding: 80px 0;
+}
+
+.save-gabes-section.bg-gradient {
+  background: linear-gradient(120deg, #0b7d4c, #12a56a);
+}
+
+.save-gabes-section.bg-photo-oasis {
+  background: linear-gradient(#062e1fdb, #062e1fdb), url('../img/pollution-gabes-plages-interdites-1-2000px.jpg') center/cover fixed;
+  color: #f0fff7;
+}
+
+.save-gabes-section.bg-photo-industrial {
+  background: linear-gradient(#022012dd, #022012cc), url('../img/Gabes-Tunisia-protest-plant-pollution-new-scaled.jpg') center/cover fixed;
+  color: #e5fff1;
+}
+
+.save-gabes-section .section-title h2 {
+  color: #0b7d4c;
+}
+
+.save-gabes-section.bg-photo-oasis .section-title h2,
+.save-gabes-section.bg-photo-industrial .section-title h2 {
+  color: #8ee000;
+}
+
+.counter-box {
+  text-align: center;
+  padding: 20px;
+}
+
+.counter-box h3 {
+  color: #0b7d4c;
+  font-size: 42px;
+}
+
+.donation-card,
+.pollution-card,
+.metric-card {
+  border-radius: 16px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 12px 25px rgba(7, 78, 45, 0.08);
+  height: 100%;
+}
+
+.badge-level {
+  background: #0b7d4c;
+  color: #fff;
+}
+
+.badge-status {
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.badge-status-active {
+  background: #d1f7d6;
+  color: #06713c;
+}
+
+.badge-status-pending {
+  background: #fff4d6;
+  color: #a66a00;
+}
+
+.badge-status-blocked {
+  background: #ffe0e0;
+  color: #a40000;
+}
+
+.badge-role {
+  background: #e3f7e5;
+  color: #06713c;
+  margin-right: 4px;
+}
+
+.header-actions .btn-login {
+  background: #0b7d4c;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 50px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-actions .welcome {
+  color: #0b7d4c;
+  font-weight: 600;
+}
+
+.btn-back {
+  color: #0b7d4c;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-back:hover {
+  text-decoration: none;
+  color: #063a22;
+}
+
+.save-gabes-footer {
+  background: #072b1a;
+  color: #cfe8d6;
+  text-align: center;
+  padding: 60px 0;
+}
+
+.save-gabes-footer .footer-links a {
+  color: #8ee000;
+  margin: 0 15px;
+}
+
+.admin-shell {
+  background: #eef5ef;
+  min-height: 100vh;
+}
+
+.admin-dashboard h1 {
+  color: #0a4d2d;
+}
+
+.metric-card .label {
+  font-size: 14px;
+  color: #6c7b70;
+  text-transform: uppercase;
+}
+
+.metric-card h3 {
+  font-size: 36px;
+  color: #0b7d4c;
+}
+
+.auth-shell {
+  padding: 120px 0;
+  background: linear-gradient(120deg, rgba(11, 125, 76, 0.1), rgba(18, 165, 106, 0.1));
+}
+
+.login-shell {
+  background: linear-gradient(#031b11d6, #031b11cc), url('../img/Gabes-toxic-feat.jpg') center/cover fixed;
+}
+
+.register-shell {
+  background: linear-gradient(#02130bdb, #02130bdb), url('../img/Gabes-Tunisia-protest-plant-pollution-new-scaled.jpg') center/cover fixed;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+}
+
+.role-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #fff;
+}
+
+.role-badge.role-admin {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.role-badge.role-benevole {
+  background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+}
+
+.role-badge.role-donateur {
+  background: linear-gradient(135deg, #198754, #157347);
+}
+
+.role-badge.role-user {
+  background: linear-gradient(135deg, #6c757d, #5c636a);
+}
+
+.admin-dashboard .card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-dashboard .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+

@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte Save Gabes{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block body %}
+    <section class="auth-shell register-shell">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    {% include 'shared/_back_button.html.twig' with { href: path('app_home') } %}
+                    <div class="card shadow-sm p-4 glass-panel">
+                        <h1 class="h3 mb-3 text-center text-success">Rejoindre la plateforme</h1>
+                        {{ form_start(registrationForm) }}
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                {{ form_label(registrationForm.firstName) }}
+                                {{ form_widget(registrationForm.firstName, {attr: {class: 'form-control'}}) }}
+                                {{ form_errors(registrationForm.firstName) }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                {{ form_label(registrationForm.lastName) }}
+                                {{ form_widget(registrationForm.lastName, {attr: {class: 'form-control'}}) }}
+                                {{ form_errors(registrationForm.lastName) }}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(registrationForm.email) }}
+                            {{ form_widget(registrationForm.email, {attr: {class: 'form-control'}}) }}
+                            {{ form_errors(registrationForm.email) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(registrationForm.phoneNumber) }}
+                            {{ form_widget(registrationForm.phoneNumber, {attr: {class: 'form-control'}}) }}
+                            {{ form_errors(registrationForm.phoneNumber) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(registrationForm.plainPassword) }}
+                            {{ form_widget(registrationForm.plainPassword, {attr: {class: 'form-control'}}) }}
+                            {{ form_errors(registrationForm.plainPassword) }}
+                        </div>
+                        <div class="form-group form-check">
+                            {{ form_widget(registrationForm.agreeTerms, {attr: {class: 'form-check-input'}}) }}
+                            {{ form_label(registrationForm.agreeTerms, null, {label_attr: {class: 'form-check-label'}}) }}
+                            {{ form_errors(registrationForm.agreeTerms) }}
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block">Créer mon compte</button>
+                        <p class="text-center mt-3">
+                            Déjà membre ?
+                            <a href="{{ path('app_login') }}">Connectez-vous ici</a>
+                        </p>
+                        {{ form_end(registrationForm) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+

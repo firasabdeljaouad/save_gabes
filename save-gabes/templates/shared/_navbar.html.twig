@@ -1,0 +1,30 @@
+<header id="header" class="fixed-top">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <h1 class="logo">
+            <a href="{{ path('app_home') }}">Save Gabes</a>
+        </h1>
+        <nav class="nav-menu d-none d-lg-block">
+            <ul>
+                <li class="active"><a href="{{ path('app_home') }}#hero">Accueil</a></li>
+                <li><a href="{{ path('app_home') }}#mission">Mission</a></li>
+                <li><a href="{{ path('app_home') }}#volunteers">Bénévoles</a></li>
+                <li><a href="{{ path('app_home') }}#donations">Dons</a></li>
+                <li><a href="{{ path('app_home') }}#pollution">Pollution</a></li>
+                <li><a href="{{ path('app_home') }}#contact">Contact</a></li>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li><a href="{{ path('admin_dashboard') }}">Dashboard</a></li>
+                {% endif %}
+                <li><a href="{{ path('app_register') }}">Rejoindre</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            {% if app.user %}
+                <span class="welcome">Bonjour, {{ app.user.fullName ?: app.user.email }}</span>
+                <a class="btn-login" href="{{ path('app_logout') }}">Déconnexion</a>
+            {% else %}
+                <a class="btn-login" href="{{ path('app_login') }}">Connexion</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
